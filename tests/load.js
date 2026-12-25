@@ -1,0 +1,6 @@
+// what a visitor sees while it loads, on a slower connection
+const c = await g.createCDPSession(); await c.send('Network.enable'); await c.send('Network.emulateNetworkConditions', { offline: false, latency: 60, downloadThroughput: 2.2e6, uploadThroughput: 1e6 }); await c.send('Network.setCacheDisabled', { cacheDisabled: true });
+const t = Date.now(); await g.goto('http://localhost:4180/', { waitUntil: 'commit' }).catch(() => g.goto('http://localhost:4180/', { waitUntil: 'domcontentloaded' })); let i = 0; const seen = [];
+while (i < 24) { await g.screenshot({ path: `shots/l${i}.jpg`, type: 'jpeg', quality: 80 }); seen.push(((Date.now() - t) / 1000).toFixed(1)); i++; if (await ev(() => window.__up).catch(() => 0)) break; await s(330); }
+console.log(i, 'frames at', seen.join(' '));  await g.waitForFunction(() => window.__up, { timeout: 40000 }); console.log('first building shown after', ((Date.now() - t) / 1000).toFixed(1), 's'); await g.waitForFunction(() => window.__all, { timeout: 40000 }); console.log('everything after', ((Date.now() - t) / 1000).toFixed(1), 's');
+console.log('bytes', await ev(() => Math.round(performance.getEntriesByType('resource').reduce((a, r) => a + r.transferSize, 0) / 1024) + ' KB'));

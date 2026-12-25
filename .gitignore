@@ -1,0 +1,8 @@
+node_modules/
+ref/
+shots/
+.vercel/
+.claude/
+.env*
+*.log
+__pycache__/
