@@ -2,6 +2,8 @@
 
 A site for an imagined architecture studio that draws with shade. Three buildings, each read in a different way.
 
+**Live: https://nida-architects.vercel.app**
+
 | ![Clinic without signs](preview/1-clinic.jpg) | ![Noon House](preview/2-noon-house.jpg) |
 | --- | --- |
 | ![Dug library](preview/3-library.jpg) | ![The letter page](preview/4-letter.jpg) |
